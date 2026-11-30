@@ -145,12 +145,12 @@
           <input type="number" id="mCalibracion" value="10" min="0" step="1" oninput="recalcular()">
         </div>
         <div class="campo">
-          <label>Intentos de impresión</label>
-          <input type="number" id="intentosImpresion" value="5" min="0" step="1" oninput="recalcular()">
+          <label>Intentos de impresión (por motivo)</label>
+          <input type="number" id="intentosImpresion" value="3" min="0" step="1" oninput="recalcular()">
         </div>
       </div>
       <div style="margin-top:12px;font-size:12px;color:#b0a090;font-family:Arial,sans-serif">
-        Cilindro fijo: 980 mm · 0.98 m por frame · 6 m por intento de impresión × motivos
+        Cilindro fijo: 980 mm · 0.98 m por frame · 10 m por intento de impresión · 3 intentos por motivo
       </div>
     </div>
   </div>
@@ -239,7 +239,7 @@
 <script>
 const CILINDRO_MM = 980;
 const M_POR_FRAME = 0.98;
-const M_POR_INTENTO = 6;
+const M_POR_INTENTO = 10;
 let mermaBase = 3;
 
 function anchoEstandar(mm) {
