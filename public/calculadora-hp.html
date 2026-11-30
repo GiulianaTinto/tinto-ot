@@ -150,7 +150,7 @@
         </div>
       </div>
       <div style="margin-top:12px;font-size:12px;color:#b0a090;font-family:Arial,sans-serif">
-        Cilindro fijo: 980 mm · 0.98 m por frame · 6 m por intento de impresión
+        Cilindro fijo: 980 mm · 0.98 m por frame · 6 m por intento de impresión × motivos
       </div>
     </div>
   </div>
@@ -287,7 +287,7 @@ function recalcular() {
   const mMotivos    = motivos * 6;
   const mCalibracion = v('mCalibracion');
   const intentosImpresion = vi('intentosImpresion');
-  const mIntentos   = intentosImpresion * M_POR_INTENTO;
+  const mIntentos   = intentosImpresion * M_POR_INTENTO * motivos;
 
   if (!anchoEtiq || !gapAvance || !cantidad) {
     document.getElementById('resultados').classList.remove('visible');
@@ -331,7 +331,7 @@ function recalcular() {
     <div class="desglose-fila"><span class="lbl">Pruebas adicionales / PDM</span><span class="val">${pruebas === 'si' ? n(mPruebas) + ' m' : '—'}</span></div>
     <div class="desglose-fila"><span class="lbl">Motivos (${motivos} × 6 m)</span><span class="val">${n(mMotivos)} m</span></div>
     <div class="desglose-fila"><span class="lbl">Calibración papel y color</span><span class="val">${n(mCalibracion)} m</span></div>
-    <div class="desglose-fila"><span class="lbl">Intentos de impresión (${intentosImpresion} × ${M_POR_INTENTO} m)</span><span class="val">${n(mIntentos)} m</span></div>
+    <div class="desglose-fila"><span class="lbl">Intentos de impresión (${intentosImpresion} × ${M_POR_INTENTO} m × ${motivos} motivo${motivos === 1 ? '' : 's'})</span><span class="val">${n(mIntentos)} m</span></div>
     <div class="desglose-fila negrita"><span class="lbl">Total scrap</span><span class="val">${n(mScrap)} m</span></div>
   `;
 
